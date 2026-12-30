@@ -663,7 +663,7 @@ function setupInteractiveShell() {
   if (!form || !input || !output) return;
 
   const COMMANDS = [
-    "help", "whoami", "about", "ls", "projects", "stack", "skills",
+    "help", "whoami", "about", "ls", "projects", "stack",
     "contact", "neofetch", "fastfetch", "spotify", "uptime", "cat",
     "lang", "sudo", "history", "clear"
   ];
