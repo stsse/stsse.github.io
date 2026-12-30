@@ -24,8 +24,7 @@ const TRANSLATIONS = {
     spotifyIdleArtist: "Last played track is not shown",
     spotifyError: "Lanyard connection cannot be reached",
     spotifyErrorArtist: "Check Discord Spotify status",
-    shellHelp: "Commands: help, whoami, about, ls, stack, skills, contact, clear, lang",
-    shellSkills: "Skills:\n- Nmap: Network discovery and port scanning\n- Wireshark: Packet analysis and HTTP/HTTPS inspection\n- Linux (Arch/Bash): System administration and Dotfiles\n- Python / Bash: Network scanning and automation tools",
+    shellHelp: "Commands: help, whoami, about, ls, stack, contact, clear, lang",
     shellContact: "Contact:\n- GitHub: https://github.com/stsse\n- Location: Turkey",
     shellNotFound: "zsh: command not found: ",
     shellHint: "type",
@@ -59,8 +58,7 @@ const TRANSLATIONS = {
     spotifyIdleArtist: "En son dinlenen parça gösterilmiyor",
     spotifyError: "Lanyard bağlantısı şu an alınamıyor",
     spotifyErrorArtist: "Discord Spotify durumunu kontrol et",
-    shellHelp: "Komutlar: help, whoami, about, ls, stack, skills, contact, clear, lang",
-    shellSkills: "Beceriler:\n- Nmap: Ağ keşfi ve port tarama\n- Wireshark: Paket analizi ve HTTP/HTTPS incelemesi\n- Linux (Arch/Bash): Sistem yönetimi ve Dotfiles\n- Python / Bash: Ağ tarama ve otomasyon araçları",
+    shellHelp: "Komutlar: help, whoami, about, ls, stack, contact, clear, lang",
     shellContact: "İletişim:\n- GitHub: https://github.com/stsse\n- Konum: Türkiye",
     shellNotFound: "zsh: command not found: ",
     shellHint: "komutlar için",
@@ -289,8 +287,6 @@ function setupInteractiveShell() {
       print(currentLang === "en" ? "Projects: Arch-Hyprland-Dotfiles, net-recon-py, sys-net-check" : "Projeler: Arch-Hyprland-Dotfiles, net-recon-py, sys-net-check");
     } else if (command === "stack") {
       t.stack.forEach(group => print(`${group.title}: ${group.items.join(", ")}`));
-    } else if (command === "skills") {
-      print(t.shellSkills);
     } else if (command === "contact") {
       print(t.shellContact);
     } else if (command === "lang") {

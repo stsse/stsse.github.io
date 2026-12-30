@@ -24,8 +24,7 @@ const TRANSLATIONS = {
     spotifyIdleArtist: "Last played track is not shown",
     spotifyError: "Lanyard connection cannot be reached",
     spotifyErrorArtist: "Check Discord Spotify status",
-    shellHelp: "Commands: help, whoami, about, ls, stack, skills, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nTip: press Tab to autocomplete commands and arguments.",
-    shellSkills: "Skills:\n- Nmap: Network discovery and port scanning\n- Wireshark: Packet analysis and HTTP/HTTPS inspection\n- Linux (Arch/Bash): System administration and Dotfiles\n- Python / Bash: Network scanning and automation tools",
+    shellHelp: "Commands: help, whoami, about, ls, stack, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nTip: press Tab to autocomplete commands and arguments.",
     shellContact: "Contact:\n- GitHub: https://github.com/stsse\n- Discord: misery.wic\n- Location: Turkey",
     shellContactTitle: "Contact:",
     shellContactLocation: "Turkey",
@@ -97,8 +96,7 @@ const TRANSLATIONS = {
     spotifyIdleArtist: "En son dinlenen parça gösterilmiyor",
     spotifyError: "Lanyard bağlantısı şu an alınamıyor",
     spotifyErrorArtist: "Discord Spotify durumunu kontrol et",
-    shellHelp: "Komutlar: help, whoami, about, ls, stack, skills, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nİpucu: komut ve argümanları tamamlamak için Tab tuşuna bas.",
-    shellSkills: "Beceriler:\n- Nmap: Ağ keşfi ve port tarama\n- Wireshark: Paket analizi ve HTTP/HTTPS incelemesi\n- Linux (Arch/Bash): Sistem yönetimi ve Dotfiles\n- Python / Bash: Ağ tarama ve otomasyon araçları",
+    shellHelp: "Komutlar: help, whoami, about, ls, stack, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nİpucu: komut ve argümanları tamamlamak için Tab tuşuna bas.",
     shellContact: "İletişim:\n- GitHub: https://github.com/stsse\n- Discord: misery.wic\n- Konum: Türkiye",
     shellContactTitle: "İletişim:",
     shellContactLocation: "Türkiye",
@@ -170,8 +168,7 @@ const TRANSLATIONS = {
     spotifyIdleArtist: "Последний трек не отображается",
     spotifyError: "Не удается подключиться к Lanyard",
     spotifyErrorArtist: "Проверьте статус Spotify в Discord",
-    shellHelp: "Команды: help, whoami, about, ls, stack, skills, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nПодсказка: нажмите Tab для автодополнения команд и аргументов.",
-    shellSkills: "Навыки:\n- Nmap: Сетевое обнаружение и сканирование портов\n- Wireshark: Анализ пакетов и инспекция HTTP/HTTPS\n- Linux (Arch/Bash): Системное администрирование и Dotfiles\n- Python / Bash: Инструменты сетевого сканирования и автоматизации",
+    shellHelp: "Команды: help, whoami, about, ls, stack, contact, neofetch, fastfetch, spotify, uptime, cat, lang, sudo, history, clear\nПодсказка: нажмите Tab для автодополнения команд и аргументов.",
     shellContact: "Контакты:\n- GitHub: https://github.com/stsse\n- Discord: misery.wic\n- Локация: Турция",
     shellContactTitle: "Контакты:",
     shellContactLocation: "Турция",
@@ -932,8 +929,6 @@ function setupInteractiveShell() {
       }
     } else if (command === "stack") {
       t.stack.forEach(group => print(`${group.title}: ${group.items.join(", ")}`));
-    } else if (command === "skills") {
-      print(t.shellSkills);
     } else if (command === "contact") {
       renderContact(t);
     } else if (command === "neofetch" || command === "fastfetch") {
