@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a10" />
+  <title>Gizlilik — Enes</title>
+  <link rel="icon" type="image/jpeg" href="./favicon.jpg?v=2" />
+  <link rel="shortcut icon" href="./favicon.jpg?v=2" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <style>
+    body { padding: 28px 18px; }
+    .privacy-wrap { position: relative; z-index: 5; width: min(760px, 100%); margin: 28px auto; }
+    .privacy-wrap .term-window { opacity: 1; transform: none; }
+    .privacy-copy { color: var(--text-dim); font-size: 13px; }
+    .privacy-copy h2 { color: var(--text); font-size: 15px; margin: 24px 0 8px; }
+    .privacy-copy p { line-height: 1.8; }
+    .privacy-copy a { color: var(--accent-2); text-decoration: underline; }
+    .privacy-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-top: 24px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .privacy-footer p { margin: 0; }
+  </style>
+</head>
+<body>
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+  <main class="privacy-wrap">
+    <section class="term-window">
+      <div class="term-titlebar">
+        <span class="term-title" id="privacy-titlebar">~/privacy.txt</span>
+        <div style="display:flex;align-items:center;gap:10px;">
+          <button class="tmux-btn" id="lang-btn" type="button" title="Dil Değiştir / Switch Language / Сменить язык">
+            <span class="status-dot" id="lang-dot"></span>
+            <span style="opacity: 0.7;">lang:</span> <span id="lang-btn-text">EN</span>
+          </button>
+          <span class="term-meta">less</span>
+        </div>
+      </div>
+      <div class="term-body privacy-copy">
+        <h1 class="hero-name" id="privacy-heading">Gizlilik<span class="accent">.</span></h1>
+        <p id="privacy-intro"></p>
+        <h2 id="privacy-h1"></h2>
+        <p id="privacy-p1"></p>
+        <h2 id="privacy-h2"></h2>
+        <p id="privacy-p2"></p>
+        <h2 id="privacy-h3"></h2>
+        <p id="privacy-p3"></p>
+        <h2 id="privacy-h4"></h2>
+        <p id="privacy-p4"></p>
+        <div class="privacy-footer">
+          <p><a href="index.html" id="privacy-back">← Portfolyoya dön</a></p>
+          <span class="footer-signature" id="privacy-signature">enes · 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const PRIVACY_TRANSLATIONS = {
+      en: {
+        pageTitle: "Privacy — Enes",
+        heading: "Privacy",
+        intro: "If the site owner displays Spotify activity on Discord, this portfolio can publicly show the currently playing track name, artist, album art, and Spotify track link.",
+        h1: "What information is shown?",
+        p1: "Only the active track title, artist name, album cover, and Spotify track link are displayed. Visitors are never asked to sign in or enter any account credentials.",
+        h2: "How data is fetched",
+        p2: "Live playback status is fetched directly from the public Lanyard API (api.lanyard.rest) using Discord presence data. No Spotify tokens or private secrets are stored in the repository or browser.",
+        h3: "Local storage & third parties",
+        p3: "Your selected interface language is saved locally in your browser's localStorage (portfolio_lang). Public repositories are loaded from the GitHub API and fonts are served by Google Fonts.",
+        h4: "Disabling live track display",
+        p4: "The site owner can stop live track sharing at any time by turning off Spotify activity visibility in Discord settings.",
+        back: "← Back to portfolio",
+        signature: "enes · 2026"
+      },
+      tr: {
+        pageTitle: "Gizlilik — Enes",
+        heading: "Gizlilik",
+        intro: "Site sahibi Discord üzerinde Spotify etkinliğini paylaştığında, bu portfolyo o anda çalan parçanın adını, sanatçısını, albüm kapağını ve Spotify parça bağlantısını herkese açık olarak gösterebilir.",
+        h1: "Hangi bilgiler gösterilir?",
+        p1: "Yalnızca o an çalan parça adı, sanatçı adı, albüm görseli ve Spotify parça bağlantısı gösterilir. Ziyaretçilerden hiçbir zaman hesap girişi veya parola istenmez.",
+        h2: "Veriler nasıl alınır?",
+        p2: "Canlı çalma bilgisi herkese açık Lanyard API (api.lanyard.rest) üzerinden Discord durum verisinden okunur. Depoda veya tarayıcıda herhangi bir Spotify token'ı ya da gizli anahtar tutulmaz.",
+        h3: "Yerel depolama ve üçüncü taraflar",
+        p3: "Seçtiğin arayüz dili yalnızca tarayıcındaki localStorage (portfolio_lang) alanında saklanır. Açık projeler GitHub API üzerinden, yazı tipleri ise Google Fonts üzerinden yüklenir.",
+        h4: "Paylaşımı durdurma",
+        p4: "Site sahibi, Discord ayarlarından Spotify etkinliği gösterimini kapatarak canlı parça alanını istediği zaman durdurabilir.",
+        back: "← Portfolyoya dön",
+        signature: "enes · 2026"
+      },
+      ru: {
+        pageTitle: "Конфиденциальность — Энес",
+        heading: "Конфиденциальность",
+        intro: "Если владелец сайта отображает активность Spotify в Discord, это портфолио может публично показывать название текущего трека, исполнителя, обложку альбома и ссылку на трек в Spotify.",
+        h1: "Какая информация отображается?",
+        p1: "Показываются только название текущего трека, имя исполнителя, обложка альбома и ссылка на трек Spotify. У посетителей никогда не запрашиваются вход в аккаунт или пароли.",
+        h2: "Как получаются данные",
+        p2: "Статус воспроизведения загружается напрямую через публичный Lanyard API (api.lanyard.rest) из статуса присутствия Discord. Никакие токены Spotify или приватные ключи не хранятся в репозитории или браузере.",
+        h3: "Локальное хранилище и третьи стороны",
+        p3: "Выбранный язык интерфейса сохраняется только локально в localStorage браузера (portfolio_lang). Публичные проекты загружаются через GitHub API, а шрифты — через Google Fonts.",
+        h4: "Отключение показа",
+        p4: "Владелец сайта может в любой момент остановить трансляцию текущего трека, отключив показ активности Spotify в настройках Discord.",
+        back: "← Вернуться к портфолио",
+        signature: "энес · 2026"
+      }
+    };
+
+    const LANGUAGES = ["en", "tr", "ru"];
+
+    function getInitialLanguage() {
+      const saved = localStorage.getItem("portfolio_lang");
+      if (saved && LANGUAGES.includes(saved)) return saved;
+      const navLang = (navigator.language || navigator.userLanguage || "").toLowerCase();
+      if (navLang.startsWith("ru")) return "ru";
+      if (navLang.startsWith("tr")) return "tr";
+      return "en";
+    }
+
+    let currentLang = getInitialLanguage();
+
+    function renderPrivacy() {
+      const t = PRIVACY_TRANSLATIONS[currentLang];
+      document.documentElement.lang = currentLang;
+      document.title = t.pageTitle;
+      document.getElementById("privacy-heading").innerHTML = `${t.heading}<span class="accent">.</span>`;
+      document.getElementById("privacy-intro").textContent = t.intro;
+      document.getElementById("privacy-h1").textContent = t.h1;
+      document.getElementById("privacy-p1").textContent = t.p1;
+      document.getElementById("privacy-h2").textContent = t.h2;
+      document.getElementById("privacy-p2").textContent = t.p2;
+      document.getElementById("privacy-h3").textContent = t.h3;
+      document.getElementById("privacy-p3").textContent = t.p3;
+      document.getElementById("privacy-h4").textContent = t.h4;
+      document.getElementById("privacy-p4").textContent = t.p4;
+      document.getElementById("privacy-back").textContent = t.back;
+      document.getElementById("privacy-signature").textContent = t.signature;
+      document.getElementById("lang-btn-text").textContent = currentLang.toUpperCase();
+    }
+
+    document.addEventListener("DOMContentLoaded", () => {
+      renderPrivacy();
+      const langBtn = document.getElementById("lang-btn");
+      if (langBtn) {
+        langBtn.addEventListener("click", () => {
+          const currentIndex = LANGUAGES.indexOf(currentLang);
+          currentLang = LANGUAGES[(currentIndex + 1) % LANGUAGES.length];
+          localStorage.setItem("portfolio_lang", currentLang);
+          renderPrivacy();
+        });
+      }
+    });
+  </script>
+</body>
+</html>

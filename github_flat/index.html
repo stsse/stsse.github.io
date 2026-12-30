@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#080a10" />
+  <title>clean~53cv — terminal portfolio</title>
+<link rel="icon" type="image/jpeg" href="./favicon.jpg?v=2" />
+<link rel="shortcut icon" href="./favicon.jpg?v=2" />
+  <meta name="description" content="Enes's personal portfolio: Linux, networking, and web development." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="boot-overlay" id="boot-overlay" aria-hidden="true">
+    <div class="boot-box">
+      <div class="boot-line" id="boot-line-1">[ <span class="boot-ok">OK</span> ] initializing display · enes@arch</div>
+      <div class="boot-line" id="boot-line-2">[ <span class="boot-ok">OK</span> ] loading background image</div>
+      <div class="boot-line" id="boot-line-3">[ <span class="boot-ok">OK</span> ] routing pipes around subject</div>
+      <div class="boot-line" id="boot-line-4"><span class="prompt">$</span> exec zsh<span class="cursor">▍</span></div>
+    </div>
+  </div>
+
+  <div class="bg-photo" aria-hidden="true"></div>
+  <div class="bg-scrim" aria-hidden="true"></div>
+  <canvas id="pipes-canvas" aria-hidden="true"></canvas>
+
+  <header class="tmux-bar" role="banner">
+    <div class="tmux-left">
+      <span class="tmux-session">[0] enes</span>
+      <nav class="tmux-tabs" aria-label="Bölümler">
+        <a href="#hero" class="tmux-tab active" data-tab="hero">1:home*</a>
+        <a href="#about" class="tmux-tab" data-tab="about">2:about</a>
+        <a href="#projects" class="tmux-tab" data-tab="projects">3:projects</a>
+        <a href="#stack" class="tmux-tab" data-tab="stack">4:stack</a>
+        <a href="#shell" class="tmux-tab" data-tab="shell">5:zsh</a>
+      </nav>
+    </div>
+    <div class="tmux-right">
+      <span class="tmux-clock" id="tmux-clock">00:00:00</span>
+      <button class="tmux-btn" id="lang-btn" title="Dil Değiştir / Switch Language">
+        <span class="status-dot" id="lang-dot"></span>
+        <span id="lang-btn-text">EN</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="workspace" id="workspace">
+    <section id="hero" class="term-window" data-section="hero">
+      <div class="term-titlebar">
+        <div class="term-title">~/whoami</div>
+        <div class="term-meta">zsh</div>
+      </div>
+      <div class="term-body hero-body">
+
+
+        <h1 class="hero-name">Enes~53cv<span class="accent"></span></h1>
+        <div class="cmd-block">
+          <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">whoami</span></div>
+          <div class="cmd-out" id="hero-whoami"></div>
+          <div class="cmd-line"><span class="prompt">$</span> <span class="cmd">ls ~/projeler</span></div>
+          <div class="cmd-out cmd-links" id="hero-quick-projects"><span class="muted">GitHub depoları yükleniyor...</span></div>
+          <div class="cmd-line"><span class="prompt">$</span><span class="cursor" aria-hidden="true">▍</span></div>
+        </div>
+        <div class="hero-actions">
+          <a href="#projects" class="term-action primary">$ cd ~/projeler</a>
+          <a href="#shell" class="term-action">$ zsh</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="term-window" data-section="about">
+      <div class="term-titlebar">
+        <div class="term-title">~/about.txt</div>
+        <div class="term-meta">less</div>
+      </div>
+      <div class="term-body">
+        <div class="cmd-out about-copy" id="about-copy"></div>
+        <div class="neofetch-row" id="stats-grid"></div>
+      </div>
+    </section>
+
+    <section id="projects" class="term-window" data-section="projects">
+      <div class="term-titlebar">
+        <div class="term-title">~/projeler</div>
+        <div class="term-meta">ls -la</div>
+      </div>
+      <div class="term-body">
+        <div class="projects-grid" id="projects-grid"></div>
+      </div>
+    </section>
+
+
+
+
+
+    <section id="stack" class="term-window" data-section="stack">
+      <div class="term-titlebar">
+        <div class="term-title">~/.zshrc</div>
+        <div class="term-meta">nvim</div>
+      </div>
+      <div class="term-body">
+        <div class="stack-grid" id="stack-grid"></div>
+      </div>
+    </section>
+
+    <section id="shell" class="term-window" data-section="shell">
+      <div class="term-titlebar">
+        <div class="term-title">enes@arch: ~/shell</div>
+        <div class="term-meta">zsh</div>
+      </div>
+      <div class="term-body shell-body">
+        <div id="shell-output" class="shell-output" aria-live="polite">
+          <div class="shell-line muted">zsh: type 'help' for available commands</div>
+        </div>
+        <form id="shell-form" class="shell-input-row" autocomplete="off">
+          <label for="shell-input" class="prompt">~$</label>
+          <input id="shell-input" type="text" placeholder="" spellcheck="false" />
+        </form>
+      </div>
+    </section>
+
+    <footer class="term-window footer-window">
+      <div class="term-body footer-body">
+        <div class="now-playing" id="now-playing" aria-live="polite">
+          <img class="now-playing-art" id="now-playing-art" alt="Albüm kapağı" hidden />
+          <div class="now-playing-copy">
+            <div class="now-playing-heading"><span class="spotify-dot"></span> <span id="now-playing-heading-text">NOW PLAYING</span></div>
+            <div class="now-playing-track" id="now-playing-track">Preparing Spotify connection...</div>
+            <div class="now-playing-artist" id="now-playing-artist">Live track info</div>
+          </div>
+          <a class="now-playing-open" id="now-playing-link" href="https://open.spotify.com/user/313a7fd2555m2gavjz6qbzfaj7na" target="_blank" rel="noopener noreferrer">
+            <svg class="spotify-logo" viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+              <circle cx="12" cy="12" r="11" fill="#1ed760" />
+              <path d="M5.8 9.1c4.2-1.2 8.8-.7 12.1 1.3M6.7 12.2c3.5-1 7.4-.5 10.4 1.2M7.5 15.1c2.8-.7 5.8-.3 8.2 1" fill="none" stroke="#08110b" stroke-width="1.55" stroke-linecap="round" />
+            </svg>
+            <span id="now-playing-link-text">Profilim ↗</span>
+          </a>
+        </div>
+        <div class="footer-meta">
+          <a href="privacy.html" class="footer-privacy">gizlilik</a>
+          <span class="footer-signature">enes · 2026</span>
+        </div>
+      </div>
+    </footer>
+  </main>
+
+  <script src="pipes.js"></script>
+  <script src="spotify-config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
